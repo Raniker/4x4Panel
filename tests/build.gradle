@@ -1,0 +1,31 @@
+apply plugin: 'java'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// Solo las clases de la app que no dependen de Android
+sourceSets.main.java {
+    srcDirs = ['../app/src/main/java', '.']
+    include 'co/panel4x4/Tilt.java', 'co/panel4x4/Geo.java', 'co/panel4x4/Destination.java',
+            'co/panel4x4/Track.java', 'co/panel4x4/Odometer.java', 'co/panel4x4/Peak.java',
+            'co/panel4x4/*Test.java'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+def suites = ['MathTest', 'DestinationTest', 'TrackTest']
+suites.each { n ->
+    tasks.register("run$n", JavaExec) {
+        classpath = sourceSets.main.runtimeClasspath
+        mainClass = "co.panel4x4.$n"
+        jvmArgs '-Dfile.encoding=UTF-8'
+    }
+}
+
+/** ./gradlew pruebas */
+tasks.register('pruebas') {
+    group = 'verification'
+    description = 'Ejecuta las pruebas de los cálculos.'
+    dependsOn suites.collect { "run$it" }
+}

@@ -1,0 +1,8 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+rootProject.name = '4x4Panel'
+include ':app'
+
+// Pruebas de los cálculos (inclinación, GPS, enlaces, ruta): Java puro, sin Android ni emulador.
+include ':pruebas'
+project(':pruebas').projectDir = file('tests')

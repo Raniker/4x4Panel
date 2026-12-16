@@ -1,0 +1,19 @@
+# Compilación
+build/
+.gradle/
+*.apk
+*.aab
+
+# Rutas propias de cada PC
+local.properties
+
+# Claves de firma: nunca en el repo
+*.jks
+*.keystore
+keystore.properties
+
+# Editores
+.idea/
+*.iml
+.vscode/
+.DS_Store
